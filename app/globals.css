@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Boje i fontovi sajta (iz logoa) */
+@theme inline {
+  --color-beige: #ede3d3;
+  --color-cream: #f7f2e9;
+  --color-sand: #e4d7c3;
+  --color-bordo: #6a1424;
+  --color-gold: #c9a35e;
+  --color-gold-dark: #7a5a22;
+  --color-ink: #1c1714;
+  --color-muted: #574c44;
+
+  --font-heading: var(--font-cinzel);
+  --font-accent: var(--font-cormorant);
+  --font-sans: var(--font-montserrat);
+
+  --animate-sway: sway 9s ease-in-out infinite;
+  --animate-spin-y: spin-y 40s linear infinite;
+  --animate-shadow: shadow 4.5s ease-in-out infinite;
+}
+
+/* Logo se lagano okrece lijevo-desno */
+@keyframes sway {
+  0%, 100% { transform: rotateY(-20deg) rotateX(5deg); }
+  50% { transform: rotateY(20deg) rotateX(-5deg); }
+}
+
+/* 3D krug sa radovima */
+@keyframes spin-y {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
+}
+
+/* Sjenka ispod logoa */
+@keyframes shadow {
+  0%, 100% { transform: scaleX(0.85); }
+  50% { transform: scaleX(1); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Kartica se nagne u 3D kad predjes misem */
+.tilt-3d {
+  transition: transform 0.5s;
+}
+.tilt-3d:hover {
+  transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-8px);
+}
+
+/* Ko ne voli animacije (podesavanje u sistemu) - sve stoji */
+@media (prefers-reduced-motion: reduce) {
+  .animate-sway,
+  .animate-spin-y,
+  .animate-shadow {
+    animation: none;
+  }
+}
