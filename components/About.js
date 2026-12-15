@@ -2,17 +2,12 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
-import Decor from "@/components/Decor";
 
 export default function About() {
   const { t } = useLanguage();
 
   return (
-    <section id="salon" className="relative isolate scroll-mt-24 bg-cream px-6 py-24">
-      {/* Ukrasi u pozadini */}
-      <Decor name="cetka-ravna" className="-right-6 top-10 w-32 rotate-12 md:right-10 md:w-44" />
-      <Decor name="pegla" className="bottom-8 left-4 hidden w-56 -rotate-6 md:block" />
-
+    <section id="salon" className="scroll-mt-24 bg-cream px-6 py-24">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-16 md:flex-row">
         {/* Slika sa 3D zlatnim okvirima */}
         <div className="w-full max-w-md flex-1 p-6 [perspective:1200px]">

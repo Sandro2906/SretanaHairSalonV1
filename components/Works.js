@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
-import Decor from "@/components/Decor";
 
 // Slike radova su u public/images (arbeit-01.jpg ... arbeit-09.jpg)
 // Za novu sliku samo dodaj red ovdje - krug se sam podesi
@@ -23,11 +22,7 @@ export default function Works() {
   const angle = 360 / works.length;
 
   return (
-    <section id="arbeiten" className="relative isolate scroll-mt-24 px-6 pb-28 pt-24">
-      {/* Ukrasi u pozadini */}
-      <Decor name="makaze" className="-left-6 top-16 w-32 -rotate-12 md:left-10 md:w-48" />
-      <Decor name="cesalj" className="-right-10 bottom-10 w-44 md:right-6 md:w-64" />
-
+    <section id="arbeiten" className="scroll-mt-24 px-6 pb-28 pt-24">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
         <span className="text-xs uppercase tracking-[0.35em] text-gold-dark">
           {t.works.label}
