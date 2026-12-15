@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/components/LanguageProvider";
+import Decor from "@/components/Decor";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -9,8 +10,12 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col items-center gap-10 px-6 pb-24 pt-14 md:flex-row"
+      className="relative isolate mx-auto flex max-w-6xl scroll-mt-24 flex-col items-center gap-10 px-6 pb-24 pt-14 md:flex-row"
     >
+      {/* Ukrasi u pozadini */}
+      <Decor name="fen" className="-left-16 bottom-4 w-48 rotate-12 md:w-72" />
+      <Decor name="makaze" className="right-4 top-6 w-28 -rotate-12 md:w-40" />
+
       {/* Tekst */}
       <div className="flex flex-1 flex-col gap-6">
         <span className="flex items-center gap-3 text-xs uppercase tracking-[0.35em] text-gold-dark">

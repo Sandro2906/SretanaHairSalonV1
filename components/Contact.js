@@ -1,13 +1,14 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
+import Decor from "@/components/Decor";
 
 // Ovdje upisi pravi broj (bez + i razmaka), adresu i Instagram
-const PHONE_NUMBER = "+43 667 7988330";
+const PHONE_NUMBER = "436677988330";
 const PHONE_TEXT = "+43 667 7988330";
 const ADDRESS = "Dauphinestraße 58, 4030 Linz";
 const INSTAGRAM = "sretana_hairstudio";
-const MAP_QUERY = "Linz"; // promijeni u tacnu adresu salona
+const MAP_QUERY = "Dauphinestraße 58, 4030 Linz";
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -15,8 +16,12 @@ export default function Contact() {
   return (
     <section
       id="kontakt"
-      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-12 px-6 py-24 md:flex-row md:items-center"
+      className="relative isolate mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-12 px-6 py-24 md:flex-row md:items-center"
     >
+      {/* Ukrasi u pozadini */}
+      <Decor name="makaze" className="right-2 top-6 w-24 rotate-45 md:w-32" />
+      <Decor name="pegla" className="-left-6 bottom-10 w-40 rotate-6 md:w-52" />
+
       {/* Podaci */}
       <div className="flex flex-1 flex-col gap-6">
         <span className="text-xs uppercase tracking-[0.35em] text-gold-dark">

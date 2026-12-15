@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import Decor from "@/components/Decor";
 
 // Videi: public/videos/video-01.mp4 ... video-21.mp4
 // Slike prije pokretanja: public/images/videos/video-01.jpg ...
@@ -74,7 +75,11 @@ export default function Videos() {
   }
 
   return (
-    <section id="videos" className="scroll-mt-24 overflow-hidden bg-sand px-6 py-24">
+    <section id="videos" className="relative isolate scroll-mt-24 overflow-hidden bg-sand px-6 py-24">
+      {/* Ukrasi u pozadini */}
+      <Decor name="cetka-okrugla" className="-left-8 top-10 w-32 md:left-8 md:w-44" />
+      <Decor name="fen" className="-right-12 bottom-6 w-44 -scale-x-100 md:right-4 md:w-64" />
+
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
         <span className="text-xs uppercase tracking-[0.35em] text-gold-dark">
           {t.videos.label}
